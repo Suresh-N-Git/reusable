@@ -3,525 +3,317 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ReusableTable User Guide v2</title>
+  <title>ReusableTable User Guide</title>
   <style>
-    :root {
-      --ink: #1f2937;
-      --muted: #5b6472;
-      --line: #d7dde6;
-      --accent: #0f4c81;
-      --bg: #f7f9fc;
-      --code: #eef3f8;
-    }
-
-    @page { size: letter; margin: 0.5in; }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: #fff;
-      line-height: 1.4;
-    }
-
-    .page {
-      max-width: 8.5in;
-      margin: 0 auto;
-      padding: 0;
-    }
-
-    .hero {
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
-      padding: 18px;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      margin: 0 0 6px 0;
-      color: var(--accent);
-      font-size: 26px;
-      line-height: 1.05;
-    }
-
-    .subtitle {
-      margin: 0;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      background: #fff;
-    }
-
-    .full { grid-column: 1 / -1; }
-
-    h2 {
-      margin: 0 0 10px 0;
-      font-size: 13px;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--accent);
-    }
-
-    h3 {
-      margin: 12px 0 6px 0;
-      font-size: 12px;
-      color: var(--ink);
-    }
-
-    p, li {
-      font-size: 12px;
-      margin: 0;
-    }
-
-    p + p { margin-top: 6px; }
-
-    ul, ol {
-      margin: 6px 0 0;
-      padding-left: 20px;
-    }
-
-    li + li { margin-top: 4px; }
-
-    .step {
-      border-left: 3px solid #bfd0e4;
-      padding-left: 12px;
-      margin-bottom: 10px;
-    }
-
-    code, pre {
-      font-family: Consolas, "Courier New", monospace;
-      font-size: 11px;
-    }
-
-    pre {
-      margin: 8px 0 0;
-      padding: 10px 12px;
-      background: var(--code);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      overflow: hidden;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .note {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-    }
-
-    .label {
-      font-weight: bold;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 1px 8px;
-      border-radius: 999px;
-      background: #e3f2fd;
-      color: var(--accent);
-      font-size: 10.5px;
-      font-weight: bold;
-      letter-spacing: 0.3px;
-    }
-
-    table.api {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 11.5px;
-    }
-
-    table.api th, table.api td {
-      border: 1px solid var(--line);
-      padding: 6px 8px;
-      vertical-align: top;
-      text-align: left;
-    }
-
-    table.api th {
-      background: var(--bg);
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    @media print {
-      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .card, .hero { break-inside: avoid; }
-    }
+    :root { --ink:#1f2937; --muted:#5b6472; --line:#d7dde6; --accent:#0f4c81; --bg:#f7f9fc; --code:#eef3f8; }
+    @page { size: letter; margin:.5in; }
+    * { box-sizing:border-box; }
+    body { margin:0; font:12px/1.42 Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; }
+    .page { max-width:8.5in; margin:0 auto; }
+    .hero,.card { border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .hero { padding:18px; margin-bottom:12px; background:linear-gradient(180deg,#fff,var(--bg)); }
+    h1 { margin:0 0 6px; color:var(--accent); font-size:26px; line-height:1.08; }
+    .subtitle { margin:0; color:var(--muted); font-size:12px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .card { padding:14px 16px; }
+    .full { grid-column:1/-1; }
+    h2 { margin:0 0 10px; color:var(--accent); font-size:13px; text-transform:uppercase; letter-spacing:.7px; }
+    h3 { margin:12px 0 6px; font-size:12px; }
+    p { margin:0; }
+    p+p { margin-top:7px; }
+    ul,ol { margin:6px 0 0; padding-left:20px; }
+    li+li { margin-top:4px; }
+    code,pre { font-family:Consolas,"Courier New",monospace; font-size:10.8px; }
+    pre { margin:8px 0 0; padding:10px 12px; background:var(--code); border:1px solid var(--line); border-radius:9px; overflow-wrap:anywhere; white-space:pre-wrap; }
+    .note { margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); color:var(--muted); font-size:11px; }
+    .label { font-weight:bold; }
+    .pill { display:inline-block; padding:1px 8px; border-radius:999px; background:#e3f2fd; color:var(--accent); font-size:10px; font-weight:bold; }
+    table.api { width:100%; border-collapse:collapse; margin-top:8px; font-size:11px; }
+    table.api th,table.api td { border:1px solid var(--line); padding:6px 8px; vertical-align:top; text-align:left; }
+    table.api th { background:var(--bg); color:var(--accent); }
+    @media print { body { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .card,.hero { break-inside:avoid; } }
   </style>
 </head>
 <body>
-  <div class="page">
+<div class="page">
+  <header class="hero">
+    <h1>ReusableTable User Guide</h1>
+    <p class="subtitle">Angular Material data table component — configuration, columns, actions, selection, footer calculations, exports, and integration.</p>
+  </header>
 
-    <section class="hero">
-      <h1>ReusableTable User Guide</h1>
-      <p class="subtitle">
-        Configurable Angular Material data table — search, sort, paginate, export, footer aggregations,
-        and per-row action disable rules.
-      </p>
+  <main class="grid">
+    <section class="card full">
+      <h2>1. Overview</h2>
+      <p>ReusableTable is an Angular library wrapping Angular Material's <code>MatTable</code>. The host application supplies a row array, a column-definition array, and an optional configuration object. The component provides search, sorting, pagination, column visibility controls, row actions, selection, optional footer calculations, CSV/Excel/PDF export, and printing.</p>
+      <p>The library targets Angular 18 and Angular Material 18. The component uses <code>OnPush</code> change detection and updates its existing <code>MatTableDataSource</code> when its inputs change.</p>
+      <p class="note">The library handles presentation and emits events. The consuming application remains responsible for business logic, API calls, authorization, file downloads, and navigation.</p>
     </section>
 
-    <div class="grid">
+    <section class="card">
+      <h2>2. Requirements</h2>
+      <ul>
+        <li>Angular 18 application.</li>
+        <li>Angular Material 18 and compatible Angular CDK 18.</li>
+        <li>Bootstrap 5 for the layout utilities used by the component/demo.</li>
+        <li><code>xlsx</code>, <code>jspdf</code>, and <code>jspdf-autotable</code> for export features.</li>
+      </ul>
+      <p class="note">The library's current CSV and Excel download implementations use browser Blob/object-URL APIs. <code>file-saver</code> is not imported by the library export service. Keep it in the host application's dependencies only if the host application uses it elsewhere.</p>
+    </section>
 
-      <section class="card full">
-        <h2>What It Is</h2>
-        <p>
-          ReusableTable is an Angular library wrapping Angular Material&rsquo;s <code>MatTable</code> with a
-          declarative column and config API. A consumer defines columns and a config object, passes a data array,
-          and gets a table with search, sorting, pagination, column toggle, CSV / Excel / PDF export, print, an
-          optional footer row, and per-row action button disable rules.
-        </p>
-        <p>
-          The library is built on Angular 18 and Material 18. The component is <code>OnPush</code>; expensive
-          per-row work (footer aggregations, search filtering) is cached and recomputed only when inputs change.
-        </p>
-      </section>
+    <section class="card">
+      <h2>3. Install</h2>
+      <p>Build and pack the library:</p>
+      <pre>ng build reusable-table
+cd dist/reusable-table
+npm pack</pre>
+      <p>Install the generated tarball in the consuming application (adjust the path to the generated file):</p>
+      <pre>npm install ./reusable-table-0.0.1.tgz</pre>
+      <p>Import the module:</p>
+      <pre>import { ReusableTableModule } from 'reusable-table';</pre>
+      <p class="note">The component stylesheet is bundled with the component. No separate global stylesheet import is currently required.</p>
+    </section>
 
-      <section class="card">
-        <h2>Requirements</h2>
-        <ul>
-          <li>Angular 18 project</li>
-          <li>Node.js and npm</li>
-          <li><code>@angular/material</code> and <code>@angular/cdk</code></li>
-          <li><code>bootstrap</code> for the styling used by the demo app</li>
-          <li><code>xlsx</code>, <code>jspdf</code>, <code>jspdf-autotable</code>, <code>file-saver</code> for exports</li>
-        </ul>
-      </section>
+    <section class="card full">
+      <h2>4. Quick Start</h2>
+      <p>Define the columns, table configuration, and data in the host component.</p>
+      <pre>// component.ts
+import {
+  ReusableTableModule,
+  ReUsableTableColumn,
+  ReusableTableConfig
+} from 'reusable-table';
 
-      <section class="card">
-        <h2>Install</h2>
-        <p>Install from a packed tarball:</p>
-        <pre>npm uninstall reusable-table
-npm install reusable-table-0.0.1.tgz</pre>
-        <p>Import the module in the consuming app:</p>
-        <pre>import { ReusableTableModule } from 'reusable-table';</pre>
-        <p>Optional shared styles:</p>
-        <pre>@import 'reusable-table/styles';</pre>
-      </section>
-
-      <section class="card full">
-        <h2>Quick Start</h2>
-        <p>Three things the host component must declare: columns, config, data.</p>
-        <pre>// component .ts
-reUsableTableColumn: ReUsableTableColumn[] = [
-  { id: 'id',   name: 'Id',   type: 'integer', width: '10%', align: 'right' },
+columns: ReUsableTableColumn[] = [
+  { id: 'id', name: 'Id', type: 'integer', width: '10%', align: 'right' },
   { id: 'name', name: 'Name', width: '40%' },
-  { id: 'flow', name: 'Flow', type: 'number', digits: '1.2-2', align: 'right', width: '20%' },
+  { id: 'flow', name: 'Flow', type: 'number', digits: '1.2-2', align: 'right' },
   {
-    id: 'rowOps', type: 'actions', name: 'Actions', width: '15%',
+    id: 'rowOps',
+    name: 'Actions',
+    type: 'actions',
+    width: '15%',
     actions: {
-      edit:   { show: true, color: 'accent' },
-      delete: { show: true, color: 'warn' }
+      select: { show: true, color: 'primary' },
+      edit: { show: true, color: 'accent' },
+      delete: { show: true, color: 'warn' },
+      settings: { show: true, color: 'primary' }
     }
   }
 ];
 
-reUsableTableConfig: ReusableTableConfig = {
+tableConfig: ReusableTableConfig = {
   searchTextMode: 'displayed',
   pagination: { enabled: true, defaultPageSize: 25 },
   sorting: { enabled: true },
-  toolbar: { showSearch: true, showColumnToggle: true,
-             showCsv: true, showExcel: true, showPdf: true, showPrint: true }
+  toolbar: {
+    showSearch: true,
+    showColumnToggle: true,
+    showCsv: true,
+    showExcel: true,
+    showPdf: true,
+    showPrint: true
+  }
 };
 
 pumpData = [
   { id: 1, name: 'Pump A', flow: 1000.99 },
-  { id: 2, name: 'Pump B', flow: 250.50  }
-];</pre>
-        <pre>&lt;!-- component .html --&gt;
+  { id: 2, name: 'Pump B', flow: 250.50 }
+];
+
+onEdit(row: any): void { /* host application edit flow */ }
+onDelete(row: any): void { /* host application delete flow */ }
+onSettings(row: any): void { /* host application settings flow */ }</pre>
+      <pre>&lt;!-- component.html --&gt;
 &lt;app-reusabletable
   [data]="pumpData"
-  [columns]="reUsableTableColumn"
-  [tableConfig]="reUsableTableConfig"
+  [columns]="columns"
+  [tableConfig]="tableConfig"
+  (rowSelect)="onSelect($event)"
   (rowEdit)="onEdit($event)"
   (rowDelete)="onDelete($event)"
-  (rowSelect)="onSelect($event)"&gt;
+  (rowSettings)="onSettings($event)"&gt;
 &lt;/app-reusabletable&gt;</pre>
-      </section>
+      <p class="note">Import <code>ReusableTableModule</code> in the consuming NgModule or the imports of the consuming standalone component, as appropriate for that application.</p>
+    </section>
 
-      <section class="card full">
-        <h2>Column Definition</h2>
-        <p>Every column shares a base shape. Type-specific fields are listed in the next section.</p>
-        <table class="api">
-          <thead>
-            <tr><th>Field</th><th>Type</th><th>Purpose</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><code>id</code></td><td><code>string</code></td>
-                <td>Data key on the row object. Required and must be unique within the column array.</td></tr>
-            <tr><td><code>name</code></td><td><code>string</code></td>
-                <td>Header label shown in the table. Required.</td></tr>
-            <tr><td><code>type</code></td><td>see types card</td>
-                <td>Render contract. Defaults to plain text.</td></tr>
-            <tr><td><code>width</code></td><td><code>string</code></td>
-                <td>CSS width hint, e.g. <code>'20%'</code> or <code>'120px'</code>.</td></tr>
-            <tr><td><code>align</code></td><td><code>'left' | 'center' | 'right'</code></td>
-                <td>Cell content alignment. Header and footer align with the cell.</td></tr>
-            <tr><td><code>digits</code></td><td><code>string</code></td>
-                <td>Decimal format for <code>type: 'number'</code>, e.g. <code>'1.2-2'</code>.</td></tr>
-            <tr><td><code>style</code></td><td><code>Record</code></td>
-                <td>Inline style applied to every cell in this column.</td></tr>
-            <tr><td><code>chipStyle</code></td><td><code>Record</code></td>
-                <td>Static background and text styling for <code>type: 'chip'</code>. Same style for every value in the column.</td></tr>
-            <tr><td><code>chipStyleFn</code></td><td><code>(value) =&gt; Record</code></td>
-                <td>Value-driven chip style. Wins over <code>chipStyle</code> when both are set.</td></tr>
-            <tr><td><code>displayField</code></td><td><code>string</code></td>
-                <td>Nested key shown to the user for <code>multiline</code> and <code>link</code>.</td></tr>
-            <tr><td><code>linkField</code></td><td><code>string</code></td>
-                <td>Nested key holding the URL for <code>type: 'link'</code>.</td></tr>
-            <tr><td><code>exportFormatter</code></td><td><code>(value) =&gt; string</code></td>
-                <td>Override export-time rendering for this column.</td></tr>
-            <tr><td><code>actions</code></td><td>see Actions card</td>
-                <td>Required for <code>type: 'actions'</code>.</td></tr>
-            <tr><td><code>footer</code></td><td>see Footer card</td>
-                <td>Per-column footer cell behavior.</td></tr>
-          </tbody>
-        </table>
-      </section>
+    <section class="card full">
+      <h2>5. Column Definition</h2>
+      <p>Each column requires a unique <code>id</code> and a display <code>name</code>. The <code>id</code> identifies the corresponding property on each row object.</p>
+      <table class="api">
+        <thead><tr><th>Property</th><th>Type</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td><code>string</code></td><td>Row data property and unique column identifier.</td></tr>
+          <tr><td><code>name</code></td><td><code>string</code></td><td>Header and mobile label.</td></tr>
+          <tr><td><code>type</code></td><td>Column type</td><td>Controls cell rendering. Defaults to ordinary text.</td></tr>
+          <tr><td><code>width</code></td><td><code>string</code></td><td>CSS width hint, such as <code>'20%'</code> or <code>'120px'</code>.</td></tr>
+          <tr><td><code>align</code></td><td><code>'left' | 'center' | 'right'</code></td><td>Cell and related header/footer alignment.</td></tr>
+          <tr><td><code>digits</code></td><td><code>string</code></td><td>Decimal precision for number columns, e.g. <code>'1.2-2'</code>.</td></tr>
+          <tr><td><code>style</code></td><td><code>Record&lt;string, any&gt;</code></td><td>Static inline styles applied to cells in the column.</td></tr>
+          <tr><td><code>cellColor</code></td><td><code>(value) =&gt; string</code></td><td>Returns a text color for a cell based on its value.</td></tr>
+          <tr><td><code>cellFontSize</code></td><td><code>(value) =&gt; string</code></td><td>Returns a font size for a cell based on its value.</td></tr>
+          <tr><td><code>chipStyle</code></td><td><code>Record&lt;string, any&gt;</code></td><td>Static chip style for the column.</td></tr>
+          <tr><td><code>chipStyleFn</code></td><td><code>(value) =&gt; Record</code></td><td>Returns a value-dependent chip style; takes precedence over <code>chipStyle</code>.</td></tr>
+          <tr><td><code>displayField</code></td><td><code>string</code></td><td>Object property displayed for multiline and link items.</td></tr>
+          <tr><td><code>linkField</code></td><td><code>string</code></td><td>Object property containing the link value, used by link/search logic.</td></tr>
+          <tr><td><code>exportFormatter</code></td><td><code>(value) =&gt; string</code></td><td>Custom value conversion for export.</td></tr>
+          <tr><td><code>actions</code></td><td>Action configuration</td><td>Configuration for an actions column.</td></tr>
+          <tr><td><code>footer</code></td><td>Footer configuration</td><td>Defines the footer value for this column.</td></tr>
+        </tbody>
+      </table>
+    </section>
 
-      <section class="card full">
-        <h2>Column Types</h2>
-        <p>The <code>type</code> field controls how a cell renders. Default is plain text.</p>
-        <pre>// 'text'  — default. Renders the field value as a string.
+    <section class="card full">
+      <h2>6. Column Types</h2>
+      <pre>// text (default)
 { id: 'name', name: 'Name', width: '20%' }
 
-// 'integer' — formatted whole number.
-{ id: 'id', name: 'Id', type: 'integer', align: 'right', width: '5%' }
+// integer
+{ id: 'id', name: 'Id', type: 'integer', align: 'right' }
 
-// 'number' — formatted decimal. Use 'digits' to control places.
+// number with decimal formatting
 { id: 'flow', name: 'Flow', type: 'number', digits: '1.2-2', align: 'right' }
 
-// 'currency' — formatted as INR currency.
+// currency (INR)
 { id: 'price', name: 'Price', type: 'currency', align: 'right' }
 
-// 'date' — formatted as dd-MM-yyyy.
+// date (dd-MM-yyyy)
 { id: 'createdAt', name: 'Created', type: 'date' }
 
-// 'chip' — value rendered inside a styled badge.
-// Static style: same color for every chip in the column.
+// chip with static or value-dependent styling
 { id: 'status', name: 'Status', type: 'chip',
   chipStyle: { backgroundColor: '#3f51b5', color: 'white' } }
 
-// Value-driven style: color computed from each cell's value.
-// chipStyleFn receives the value and returns a style object.
 { id: 'approved', name: 'Approved', type: 'chip',
-  chipStyleFn: (value) =&gt;
-    value === 'Yes'
-      ? { backgroundColor: '#4caf50', color: 'white' }
-      : { backgroundColor: '#f44336', color: 'white' } }
+  chipStyleFn: value => value === 'Yes'
+    ? { backgroundColor: '#4caf50', color: 'white' }
+    : { backgroundColor: '#f44336', color: 'white' } }
 
-// 'multiline' — array of objects, one line per item.
-{ id: 'col5', name: 'Notes', type: 'multiline', displayField: 'TextToDisplay' }
-// data: { col5: [{ TextToDisplay: 'first line' }, { TextToDisplay: 'second line' }] }
+// multiline: array of objects, one displayed value per item
+{ id: 'notes', name: 'Notes', type: 'multiline',
+  displayField: 'TextToDisplay' }
+// row data: { notes: [{ TextToDisplay: 'First' }, { TextToDisplay: 'Second' }] }
 
-// 'link' — array of objects, each rendered as a hyperlink.
-{ id: 'col6', name: 'Files', type: 'link',
+// link: array of objects, displayed label and link field
+{ id: 'files', name: 'Files', type: 'link',
   displayField: 'UploadedFileName', linkField: 'RelativeFilePath' }
-// data: { col6: [{ UploadedFileName: 'a.pdf', RelativeFilePath: 'https://...' }] }
+// row data: { files: [{ UploadedFileName: 'report.pdf',
+//                       RelativeFilePath: '/files/report.pdf' }] }
 
-// 'actions' — see Actions card. Renders icon buttons per row.
-{ id: 'rowOps', type: 'actions', name: 'Actions',
+// actions
+{ id: 'rowOps', name: 'Actions', type: 'actions',
   actions: { edit: { show: true, color: 'accent' } } }</pre>
-        <p class="note">
-          The actions column is identified by <code>type: 'actions'</code>, not by <code>id</code>. The
-          <code>id</code> can be anything you want — <code>'rowOps'</code>, <code>'controls'</code>, etc.
-        </p>
-      </section>
+      <p class="note">For <code>multiline</code> and <code>link</code>, the component expects arrays of objects. Use <code>displayField</code> to select the displayed property. The link click is delegated to an optional <code>linkClick(item, event)</code> function on the column configuration; the host application must handle the event and implement the required download or navigation.</p>
+    </section>
 
-      <section class="card full">
-        <h2>Multiple Chip Columns With Different Vocabularies</h2>
-        <p>
-          <code>chipStyleFn</code> is per-column. If your consumer code builds columns through a shared loop
-          and assigns the same <code>chipStyleFn</code> to every chip column, the function will only behave
-          correctly when all those columns share the same value vocabulary (e.g. all Yes / No). To support
-          multiple chip columns each with its own vocabulary &mdash; one column is Yes / No, another is
-          Active / Inactive / Pending, another is High / Medium / Low &mdash; keep a lookup table keyed by
-          column id and resolve the function per column.
-        </p>
-        <pre>const GREEN  = { backgroundColor: '#4caf50', color: 'white' };
-const RED    = { backgroundColor: '#f44336', color: 'white' };
+    <section class="card full">
+      <h2>7. Chip Columns With Different Value Sets</h2>
+      <p><code>chipStyleFn</code> is defined per column. When several chip columns use different vocabularies, resolve the style function by column id in the host application rather than applying one shared value mapping to every column.</p>
+      <pre>const GREEN = { backgroundColor: '#4caf50', color: 'white' };
+const RED = { backgroundColor: '#f44336', color: 'white' };
 const YELLOW = { backgroundColor: '#ff9800', color: 'white' };
-const GREY   = { backgroundColor: '#9e9e9e', color: 'white' };
+const GREY = { backgroundColor: '#9e9e9e', color: 'white' };
 
 const CHIP_STYLES: Record&lt;string, (value: any) =&gt; Record&lt;string, any&gt;&gt; = {
-  approved: (value) =&gt; value === 'Yes' ? GREEN : RED,
-  status:   (value) =&gt; ({ Active: GREEN, Inactive: RED, Pending: YELLOW }[value] ?? GREY),
-  priority: (value) =&gt; ({ High: RED, Medium: YELLOW, Low: GREEN }[value] ?? GREY),
+  approved: value =&gt; value === 'Yes' ? GREEN : RED,
+  status: value =&gt; ({ Active: GREEN, Inactive: RED, Pending: YELLOW }[value] ?? GREY),
+  priority: value =&gt; ({ High: RED, Medium: YELLOW, Low: GREEN }[value] ?? GREY)
 };
 
-// In the column builder:
-...(isChipColumn &amp;&amp; {
-  align: 'center',
-  chipStyleFn: CHIP_STYLES[col] ?? (() =&gt; GREY)
-})</pre>
-        <p>
-          Each chip column picks up its own value-to-color mapping. Columns not listed in
-          <code>CHIP_STYLES</code> fall back to a sensible default style.
-        </p>
-        <p class="note">
-          This is a consumer-side pattern &mdash; no library change is required. The library already
-          supports per-column <code>chipStyleFn</code>; the lookup table just lets the consumer keep each
-          column&rsquo;s vocabulary isolated and easy to maintain.
-        </p>
-      </section>
+// In the host application's column builder:
+chipStyleFn: CHIP_STYLES[columnId] ?? (() =&gt; GREY)</pre>
+      <p class="note">This is a consumer-side configuration pattern; no library change is required.</p>
+    </section>
 
-      <section class="card full">
-        <h2>Table Configuration</h2>
-        <p>Pass a <code>ReusableTableConfig</code> object as <code>[tableConfig]</code>. All sections are optional;
-           defaults are applied per missing field.</p>
-        <pre>reUsableTableConfig: ReusableTableConfig = {
-
-  searchTextMode: 'displayed',  // or 'all' — see note below
+    <section class="card full">
+      <h2>8. Table Configuration</h2>
+      <p>All configuration sections are optional. Missing properties are filled from the library defaults.</p>
+      <pre>tableConfig: ReusableTableConfig = {
+  searchTextMode: 'all', // or 'displayed'
 
   appearance: {
-    zebraColor:        '#bfd4f1',
-    hoverColor:        '#e3f2fd',
-    selectedRowColor:  '#ffe0b2',
-    headingToPrint:    'Pump Inventory'
+    zebraColor: '#bfd4f1',
+    hoverColor: '#e3f2fd',
+    selectedRowColor: '#ffe0b2',
+    headingToPrint: 'Pump Inventory'
+  },
+
+  typography: {
+    heading: '1rem',
+    cell: '1rem'
   },
 
   pagination: {
     enabled: true,
-    defaultPageSize: 25         // 5 | 10 | 25 | 100
+    defaultPageSize: 25 // 5 | 10 | 25 | 100
   },
 
-  sorting: {
-    enabled: true
-  },
+  sorting: { enabled: true },
 
   toolbar: {
-    showSearch:       true,
+    showSearch: true,
     showColumnToggle: true,
-    showCsv:          true,
-    showExcel:        true,
-    showPdf:          true,
-    showPrint:        true
+    showCsv: true,
+    showExcel: true,
+    showPdf: true,
+    showPrint: true
   },
 
   footer: {
     enabled: true,
-    sticky:  true               // keep footer pinned during scroll
+    sticky: true
   },
 
   selection: {
-    multiSelect: true           // default false — see below
+    multiSelect: false
   }
-
 };</pre>
-        <p class="note">
-          <span class="label">searchTextMode:</span> <code>'displayed'</code> matches only the rendered
-          text (what the user sees). <code>'all'</code> also searches hidden fields like
-          <code>linkField</code> for link columns.
-        </p>
+      <h3>Configuration defaults</h3>
+      <ul>
+        <li><code>searchTextMode</code>: <code>'all'</code>.</li>
+        <li><code>appearance.zebraColor</code>: <code>'#f5f5f5'</code>.</li>
+        <li><code>appearance.hoverColor</code>: <code>'#e3f2fd'</code>.</li>
+        <li><code>appearance.selectedRowColor</code>: <code>'#ffe0b2'</code>.</li>
+        <li><code>appearance.headingToPrint</code>: <code>'Print Table'</code>.</li>
+        <li><code>typography.heading</code> and <code>typography.cell</code>: <code>'1rem'</code>.</li>
+        <li>Pagination and sorting are enabled; default page size is <code>25</code>.</li>
+        <li>Toolbar features are enabled by default.</li>
+        <li>Footer is disabled by default; selection is single-row by default.</li>
+      </ul>
+      <p class="note"><code>searchTextMode: 'displayed'</code> searches the displayed text of supported object-based cells. <code>'all'</code> also includes the link value for link-type data.</p>
+    </section>
 
-        <h3>selection &mdash; row selection and highlighting <span class="pill">new</span></h3>
-        <p>
-          Controls how clicked rows are highlighted. Driven entirely by the <code>select</code> action button;
-          edit and delete clicks never modify the highlighted set.
-        </p>
-        <ul>
-          <li>
-            <span class="label">multiSelect: false</span> (default) &mdash; single-row highlight. Clicking
-            <em>any</em> action button (<code>select</code>, <code>edit</code>, <code>delete</code>) highlights
-            the clicked row, replacing whatever was previously highlighted.
-          </li>
-          <li>
-            <span class="label">multiSelect: true</span> &mdash; multi-row highlight. Each click on the
-            <code>select</code> button toggles that row in or out of the highlighted set. Edit and delete clicks
-            fire their events but do not modify the highlighted set.
-          </li>
-        </ul>
+    <section class="card">
+      <h2>9. Additional Inputs</h2>
+      <ul>
+        <li><code>tableHeight</code> - CSS height of the table container; default is <code>'500px'</code>.</li>
+        <li><code>hideActionOnLastRow</code> - when true, suppresses the action group on the last row in the current filtered/sorted order.</li>
+        <li><code>showPrintrMessage</code> - when true and more than seven columns are displayed, shows a print hint recommending landscape orientation.</li>
+        <li><code>selectedRows</code> - selected rows supplied by the parent for multi-select.</li>
+      </ul>
+    </section>
 
-        <h3>Two-way binding &mdash; the parent owns the array</h3>
-        <p>
-          For multi-select usage, the parent component owns the selected-rows array. The library exposes
-          <code>[selectedRows]</code> as an input and <code>(selectedRowsChange)</code> as an output, so two-way
-          binding works out of the box:
-        </p>
-        <pre>&lt;app-reusabletable
-  [data]="pumpData"
-  [columns]="reUsableTableColumn"
-  [tableConfig]="reUsableTableConfig"
-  [(selectedRows)]="selectedItems"
-  (rowSelect)="onSelect($event)"
-  (rowEdit)="onEdit($event)"
-  (rowDelete)="onDelete($event)"&gt;
-&lt;/app-reusabletable&gt;</pre>
-        <p>
-          With the binding in place, every parent-side mutation of <code>selectedItems</code> automatically
-          updates the highlights &mdash; no method calls into the library, no <code>@ViewChild</code>, no
-          synchronisation logic:
-        </p>
-        <pre>selectedItems: any[] = [];
+    <section class="card">
+      <h2>10. Search and Display</h2>
+      <ul>
+        <li>Global search filters the data source and returns to the first page.</li>
+        <li>Footer calculations use the currently filtered rows.</li>
+        <li>Search highlighting escapes HTML and regex metacharacters before creating the highlight markup.</li>
+        <li>Column visibility is controlled from the toolbar menu. The actions column is kept visible.</li>
+      </ul>
+    </section>
 
-removeFromList(item: any): void {
-  this.selectedItems = this.selectedItems.filter(i =&gt; i !== item);
-}
-
-clearAll(): void {
-  this.selectedItems = [];
-  this.pumpData = [...this.pumpData];   // optional data refresh
-}
-
-uploadAll(): void {
-  this.api.uploadMany(this.selectedItems);
-}</pre>
-        <p>
-          The select-button click in the table emits a new array via <code>selectedRowsChange</code>; the
-          parent stores it; the library reads it back via <code>[selectedRows]</code>. Single source of truth,
-          no drift.
-        </p>
-        <p>
-          Single-select consumers (<code>multiSelect: false</code>) do not need to bind <code>[(selectedRows)]</code>
-          at all &mdash; the library handles single-row highlighting internally.
-        </p>
-
-        <h3>Persistence and tracking</h3>
-        <p>
-          Selection persists across pagination, sorting, and search filtering &mdash; rows are tracked by
-          object reference, not by index. A row that scrolls out of view due to a filter remains in the
-          highlighted set and reappears highlighted when the filter is cleared.
-        </p>
-        <p class="note">
-          The highlight color comes from <code>appearance.selectedRowColor</code>. Set it explicitly if the
-          default does not contrast enough with your zebra striping.
-        </p>
-      </section>
-
-      <section class="card full">
-        <h2>Actions Column</h2>
-        <p>
-          Three action types are supported: <code>select</code>, <code>edit</code>, <code>delete</code>. Each is
-          independently shown / hidden globally, colored, tooltipped, hidden per row by a rule, and (optionally)
-          disabled per row by a rule.
-        </p>
-        <pre>{
+    <section class="card full">
+      <h2>11. Actions Column</h2>
+      <p>Four action types are supported: <code>select</code>, <code>edit</code>, <code>delete</code>, and <code>settings</code>. Each action can be independently configured.</p>
+      <pre>{
   id: 'rowOps',
-  type: 'actions',
   name: 'Actions',
-  width: '10%',
+  type: 'actions',
   actions: {
     select: {
       show: true,
       color: 'primary',
-      tooltipText: 'Pick for upload',
+      tooltipText: 'Select this row',
       hideWhen: { key: 'id', equals: 1 }
     },
     edit: {
@@ -533,186 +325,173 @@ uploadAll(): void {
     delete: {
       show: true,
       color: 'warn',
-      tooltipText: 'Remove permanently',
-      disableWhen: { key: 'status', equals: 'final' }
+      tooltipText: 'Delete this row',
+      disableWhen: { key: 'status', equals: 'locked' }
+    },
+    settings: {
+      show: true,
+      color: 'primary',
+      tooltipText: 'Open settings'
     }
   }
 }</pre>
-        <h3>tooltipText &mdash; per-action tooltip <span class="pill">new</span></h3>
-        <p>
-          Each action accepts an optional <code>tooltipText</code> string that becomes the
-          <code>matTooltip</code> on the button. Useful for clarifying what the action does or for
-          domain-specific labels.
-        </p>
-        <p>Default tooltips when <code>tooltipText</code> is not provided:</p>
-        <ul>
-          <li><code>select</code> &rarr; &ldquo;Select&rdquo;</li>
-          <li><code>edit</code> &rarr; &ldquo;Edit&rdquo;</li>
-          <li><code>delete</code> &rarr; &ldquo;Delete&rdquo;</li>
-        </ul>
-
-        <h3>disableWhen &mdash; per-row disable rule <span class="pill">new</span></h3>
-        <p>
-          Each action accepts an optional <code>disableWhen</code> rule that names a key on the row and a value to
-          compare against. When <code>row[key] === equals</code>, the button is rendered but disabled &mdash; clicks
-          do not fire the corresponding row event.
-        </p>
-        <p>The <code>equals</code> value is matched with strict equality:</p>
-        <ul>
-          <li><code>equals: true</code> &mdash; boolean flags</li>
-          <li><code>equals: 'Y'</code> &mdash; Y/N flags</li>
-          <li><code>equals: 'Yes'</code> &mdash; Yes/No flags</li>
-          <li><code>equals: 'locked'</code> &mdash; status strings</li>
-        </ul>
-
-        <h3>hideWhen &mdash; per-row hide rule <span class="pill">new</span></h3>
-        <p>
-          Each action accepts an optional <code>hideWhen</code> rule with the same shape as <code>disableWhen</code>.
-          When <code>row[key] === equals</code>, the button is removed from the DOM for that row entirely &mdash;
-          not rendered at all, not just disabled.
-        </p>
-        <p>
-          Use <code>hideWhen</code> when an action genuinely doesn&rsquo;t apply to certain rows (e.g. hide
-          &ldquo;delete&rdquo; on locked records, hide &ldquo;edit&rdquo; on read-only rows). Use
-          <code>disableWhen</code> when the action exists but is temporarily blocked (e.g. user has insufficient
-          permission, row has unsaved changes).
-        </p>
-        <pre>// Hide the select action on row with id === 1
+      <h3><code>show</code></h3>
+      <p>Set <code>show: true</code> to render the action button. If omitted or false, that action button is not rendered.</p>
+      <h3><code>tooltipText</code> and <code>color</code></h3>
+      <p>Each action supports an optional tooltip and Angular Material button color: <code>primary</code>, <code>accent</code>, or <code>warn</code>. Defaults are Select, Edit, Delete, and Settings respectively when a tooltip is not supplied.</p>
+      <h3><code>hideWhen</code> - visually hide while preserving alignment</h3>
+      <p>When <code>row[key] === equals</code>, the button receives <code>visibility: hidden</code>. It is invisible but remains in the layout, preserving its space and keeping the other action buttons aligned.</p>
+      <pre>// Hide the select icon visually for id === 1
 select: { show: true, hideWhen: { key: 'id', equals: 1 } }
 
-// Hide delete on archived rows
-delete: { show: true, hideWhen: { key: 'status', equals: 'archived' } }
+// Hide delete visually for archived rows
+delete: { show: true, hideWhen: { key: 'status', equals: 'archived' } }</pre>
+      <h3><code>disableWhen</code> - visible but disabled</h3>
+      <p>When <code>row[key] === equals</code>, the button remains visible but is disabled. Its click handler does not execute.</p>
+      <pre>edit: { show: true, disableWhen: { key: 'readOnly', equals: true } }</pre>
+      <h3><code>hideActionOnLastRow</code></h3>
+      <p>Set the component input to <code>true</code> to suppress the complete action-button group on the last row after the current filter and sort order are applied. This is separate from each action's <code>hideWhen</code> rule.</p>
+    </section>
 
-// Combine with disableWhen — read-only rows hide edit, locked rows disable delete
-edit:   { show: true, hideWhen:    { key: 'readOnly', equals: true } }
-delete: { show: true, disableWhen: { key: 'locked',   equals: true } }</pre>
-        <p class="note">
-          Actions without a <code>disableWhen</code> rule are always enabled. Actions without a
-          <code>hideWhen</code> rule are always rendered. Actions without a <code>tooltipText</code> get the
-          default label above. Existing column configs without these fields continue to work unchanged.
-        </p>
-      </section>
+    <section class="card full">
+      <h2>12. Row Selection</h2>
+      <p>Selection behavior is controlled by <code>tableConfig.selection.multiSelect</code>.</p>
+      <ul>
+        <li><strong>Single-select (default):</strong> the clicked row becomes the highlighted row. Select, edit, delete, and settings actions mark the row in single-select mode.</li>
+        <li><strong>Multi-select:</strong> clicking the Select action toggles that row in or out of the selected set. Edit, delete, and settings actions emit their events but do not change the selected set.</li>
+      </ul>
+      <h3>Two-way binding for multi-select</h3>
+      <pre>&lt;app-reusabletable
+  [data]="pumpData"
+  [columns]="columns"
+  [tableConfig]="tableConfig"
+  [(selectedRows)]="selectedItems"
+  (rowSelect)="onSelect($event)"
+  (rowEdit)="onEdit($event)"
+  (rowDelete)="onDelete($event)"
+  (rowSettings)="onSettings($event)"&gt;
+&lt;/app-reusabletable&gt;</pre>
+      <pre>selectedItems: any[] = [];
 
-      <section class="card full">
-        <h2>Footer Row</h2>
-        <p>
-          Optional footer row showing aggregations, counts, or static labels per column. Footer values react to
-          the active filter — they reflect only the rows currently in view, so totals update automatically as
-          users search.
-        </p>
-        <p>Enable in the table config:</p>
-        <pre>footer: { enabled: true, sticky: true }</pre>
-        <p>Declare per-column behavior via the <code>footer</code> field:</p>
-        <pre>// Sum of numeric values, formatted with the column's digits
-{ id: 'flow', type: 'number', digits: '1.2-2',
+removeFromList(item: any): void {
+  this.selectedItems = this.selectedItems.filter(row =&gt; row !== item);
+}
+
+clearAll(): void {
+  this.selectedItems = [];
+}
+
+uploadSelected(): void {
+  this.api.uploadMany(this.selectedItems);
+}</pre>
+      <p>The parent owns the selected array. The component emits <code>selectedRowsChange</code> whenever the Select action toggles membership and reads the updated array through the input. In single-select mode, binding <code>selectedRows</code> is not required.</p>
+      <p class="note">Selection is based on row object references, not row indexes. It therefore remains associated with the same row objects while sorting, paging, or filtering. Replacing row objects with new instances may require the parent to reconcile its selected array.</p>
+    </section>
+
+    <section class="card full">
+      <h2>13. Footer Row</h2>
+      <p>Enable the footer in table configuration. Footer calculations use the currently filtered rows.</p>
+      <pre>footer: { enabled: true, sticky: true }
+
+// Numeric aggregation
+{ id: 'flow', name: 'Flow', type: 'number', digits: '1.2-2',
   footer: { type: 'sum' } }
 
-// Count of currently visible rows
-{ id: 'id', type: 'integer',
+// Count of filtered rows
+{ id: 'id', name: 'Id', type: 'integer',
   footer: { type: 'count' } }
 
-// Fixed label
-{ id: 'name',
-  footer: { type: 'text', value: 'Totals &rarr;' } }
+// Static text
+{ id: 'name', name: 'Name',
+  footer: { type: 'text', value: 'Totals' } }
 
 // Custom aggregation
-{ id: 'amount',
+{ id: 'amount', name: 'Amount',
   footer: {
     type: 'custom',
-    formatter: (rows) =&gt; `Max: ${Math.max(...rows.map(r =&gt; r.amount))}`
+    formatter: rows =&gt; `Max: ${Math.max(...rows.map(row =&gt; row.amount))}`
   } }</pre>
-        <p>Available footer types:</p>
-        <ul>
-          <li><code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code> — numeric aggregations.
-              Non-numeric values are ignored. If no numeric values are found, the cell renders empty and a
-              warning is logged to the console in development.</li>
-          <li><code>count</code> — number of currently visible rows.</li>
-          <li><code>text</code> — renders the provided static string.</li>
-          <li><code>custom</code> — receives the filtered rows array and returns a string.</li>
-        </ul>
-        <p class="note">
-          Columns without a <code>footer</code> field render an empty footer cell. Footer values are cached and
-          recomputed only when data, filter, or visible columns change — not on every change detection cycle.
-        </p>
-      </section>
+      <p>Supported footer types:</p>
+      <ul>
+        <li><code>sum</code>, <code>avg</code>, <code>min</code>, <code>max</code> - numeric aggregations; non-numeric values are ignored.</li>
+        <li><code>count</code> - count of currently filtered rows.</li>
+        <li><code>text</code> - fixed text value.</li>
+        <li><code>custom</code> - receives the filtered rows and returns a string.</li>
+      </ul>
+      <p class="note">If a numeric aggregation finds no numeric values, the footer cell is empty and the component logs a warning to the console. Footer values are recalculated when relevant data, filter, column, or configuration changes occur.</p>
+    </section>
 
-      <section class="card full">
-        <h2>Print and Export Behavior</h2>
-        <p>
-          Print and exports always include the <em>full filtered set</em>, regardless of the active page size.
-        </p>
-        <ul>
-          <li><span class="label">No filter, any page size:</span> full dataset is exported / printed.</li>
-          <li><span class="label">Filter active:</span> only matching rows are exported / printed.</li>
-          <li><span class="label">Filter matches zero rows:</span> a &ldquo;No Data Found.&rdquo; alert appears
-              and no file is produced.</li>
-          <li><span class="label">Footer enabled:</span> the footer row is included in CSV, Excel, PDF, and
-              print outputs.</li>
-          <li><span class="label">Print:</span> opens a new window with a printable rendering of the table; the
-              window self-closes once the print dialog is dismissed.</li>
-          <li><span class="label">Action column:</span> excluded from CSV / Excel / PDF (kept on screen and in
-              print).</li>
-        </ul>
-      </section>
+    <section class="card full">
+      <h2>14. Events</h2>
+      <table class="api">
+        <thead><tr><th>Output</th><th>When it fires</th></tr></thead>
+        <tbody>
+          <tr><td><code>rowSelect</code></td><td>Select action clicked; emits the row payload.</td></tr>
+          <tr><td><code>rowEdit</code></td><td>Edit action clicked; emits the row payload.</td></tr>
+          <tr><td><code>rowDelete</code></td><td>Delete action clicked; emits the row payload.</td></tr>
+          <tr><td><code>rowSettings</code></td><td>Settings action clicked; emits the row payload.</td></tr>
+          <tr><td><code>selectedRowsChange</code></td><td>Multi-select membership changes; emits the updated selected-row array.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">The action event payload excludes the internal <code>__cellStyles</code> property. A button disabled by <code>disableWhen</code> cannot trigger its action event.</p>
+    </section>
 
-      <section class="card">
-        <h2>Events</h2>
-        <p>The component emits four outputs:</p>
-        <ul>
-          <li><code>(rowSelect)</code> &mdash; emits the row object when its select button is clicked.</li>
-          <li><code>(rowEdit)</code> &mdash; emits the row object when its edit button is clicked.</li>
-          <li><code>(rowDelete)</code> &mdash; emits the row object when its delete button is clicked.</li>
-          <li><code>(selectedRowsChange)</code> &mdash; emits the new selected-rows array whenever the
-              select button toggles membership. Pair with <code>[selectedRows]</code> for two-way binding.</li>
-        </ul>
-        <p class="note">
-          A button disabled via <code>disableWhen</code> does not fire its event.
-        </p>
-      </section>
+    <section class="card full">
+      <h2>15. Export and Print</h2>
+      <ul>
+        <li>CSV, Excel, PDF, and print use the full filtered row set; pagination does not limit the exported/printed rows.</li>
+        <li>When a search filter is active, only matching rows are included.</li>
+        <li>If no rows match, the component displays <code>No Data Found.</code> and does not create an export.</li>
+        <li>The actions column is excluded from CSV, Excel, and PDF exports.</li>
+        <li>When the footer is enabled, the footer row is included in CSV, Excel, and PDF output.</li>
+        <li>PDF orientation is landscape when there are more than six exported columns; otherwise it is portrait.</li>
+        <li>Print opens a separate browser window. The print document is built from the rendered table HTML and uses the configured print heading.</li>
+      </ul>
+      <p class="note">For print layouts with more than seven displayed columns, the optional print hint recommends selecting Landscape in the browser print dialog.</p>
+    </section>
 
-      <section class="card">
-        <h2>Defaults</h2>
-        <p>Sensible defaults are applied for any config field the consumer omits.</p>
-        <ul>
-          <li><code>searchTextMode</code>: <code>'all'</code></li>
-          <li><code>pagination.defaultPageSize</code>: <code>25</code></li>
-          <li><code>sorting.enabled</code>: <code>true</code></li>
-          <li><code>toolbar.*</code>: all features visible</li>
-          <li><code>footer.enabled</code>: <code>false</code></li>
-          <li><code>selection.multiSelect</code>: <code>false</code></li>
-          <li><code>appearance.zebraColor</code>: <code>'#f5f5f5'</code></li>
-        </ul>
-      </section>
+    <section class="card full">
+      <h2>16. Link Column: Host Application Responsibility</h2>
+      <p>The link cell displays the label selected by <code>displayField</code>. The component calls the optional <code>linkClick(item, event)</code> callback on the column configuration. It does not itself download the file or navigate to the URL.</p>
+      <pre>{
+  id: 'files',
+  name: 'Attachments',
+  type: 'link',
+  displayField: 'UploadedFileName',
+  linkField: 'RelativeFilePath',
+  linkClick: (item: any, event: Event) =&gt; {
+    event.preventDefault();
+    // Host application implements its download or navigation flow.
+    downloadFile(item.RelativeFilePath);
+  }
+}</pre>
+      <p class="note">The callback example is illustrative. Implement <code>downloadFile</code> in the consuming application and apply its authentication, authorization, and error-handling rules.</p>
+    </section>
 
-      <section class="card full">
-        <h2>Run The Demo App</h2>
-        <ol>
-          <li><code>npm install</code></li>
-          <li><code>npm start</code></li>
-          <li>Open <code>http://localhost:4200/</code></li>
-        </ol>
-        <p class="note">
-          The root route redirects to <code>/tableui</code> in this repo. The demo includes sample data
-          covering every column type and exercises the footer, action disable rules, and exports.
-        </p>
-      </section>
+    <section class="card full">
+      <h2>17. Run the Demo Application</h2>
+      <ol>
+        <li>Run <code>npm install</code> at the repository root.</li>
+        <li>Run <code>npm start</code>.</li>
+        <li>Open <code>http://localhost:4200/</code>.</li>
+      </ol>
+      <p class="note">The root route redirects to <code>/tableui</code>. Build the library independently using <code>ng build reusable-table</code>, then run <code>npm pack</code> from <code>dist/reusable-table</code> to create an installable tarball.</p>
+    </section>
 
-      <section class="card full">
-        <h2>Notes</h2>
-        <ul>
-          <li>The component supports search, sorting, pagination, column toggle, CSV / Excel / PDF export,
-              print, an optional footer row, per-row action button disable rules, and single- or multi-row
-              selection highlighting.</li>
-          <li>Regular text columns use the raw field value unless you add a special type or formatter.</li>
-          <li>For multiline and link columns, the table expects arrays of objects, not single strings.</li>
-          <li>The actions column is identified by <code>type: 'actions'</code>; its <code>id</code> is free.</li>
-          <li>Print and exports operate on the full filtered set — pagination does not limit them.</li>
-          <li>Search highlighting is applied via safe HTML escaping. User input is escaped before regex use,
-              so special characters in the search box match literally.</li>
-        </ul>
-      </section>
-
-    </div>
-  </div>
+    <section class="card full">
+      <h2>18. Integration Checklist</h2>
+      <ul>
+        <li>Use unique column ids that match the row object's property names.</li>
+        <li>Use <code>type: 'actions'</code> for the actions column; its id can be any unique string.</li>
+        <li>Supply arrays of objects for multiline and link columns.</li>
+        <li>Implement the host-side callback for link clicks and file downloads.</li>
+        <li>Subscribe to the row action outputs needed by the host application.</li>
+        <li>Use <code>[(selectedRows)]</code> when multi-select is enabled and the parent needs to own the selected set.</li>
+        <li>Use <code>hideWhen</code> to hide an action visually while preserving alignment; use <code>disableWhen</code> to leave it visible but unavailable.</li>
+        <li>Keep Angular Material and CDK versions compatible with the Angular major version used by the host application.</li>
+      </ul>
+    </section>
+  </main>
+</div>
 </body>
 </html>

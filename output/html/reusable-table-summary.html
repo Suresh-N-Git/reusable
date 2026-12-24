@@ -3,194 +3,130 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ReusableTable App Summary</title>
+  <title>ReusableTable - Technical Summary</title>
   <style>
-    :root {
-      --ink: #1f2937;
-      --muted: #5b6472;
-      --line: #d7dde6;
-      --accent: #0f4c81;
-      --soft: #f4f7fb;
-    }
-
-    @page {
-      size: letter;
-      margin: 0.45in;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      color: var(--ink);
-      background: #fff;
-      line-height: 1.28;
-    }
-
-    .page {
-      max-width: 8.5in;
-      margin: 0 auto;
-      padding: 0;
-    }
-
-    .header {
-      border: 1px solid var(--line);
-      background: linear-gradient(180deg, #ffffff 0%, var(--soft) 100%);
-      border-radius: 12px;
-      padding: 14px 16px 12px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 4px 0;
-      font-size: 22px;
-      line-height: 1.05;
-      color: var(--accent);
-      letter-spacing: 0.2px;
-    }
-
-    .subtitle {
-      margin: 0;
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px 10px;
-      background: #fff;
-    }
-
-    .card.full {
-      grid-column: 1 / -1;
-    }
-
-    h2 {
-      margin: 0 0 6px 0;
-      font-size: 13px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-    }
-
-    p {
-      margin: 0;
-      font-size: 11.5px;
-    }
-
-    ul {
-      margin: 0;
-      padding-left: 16px;
-      font-size: 11.5px;
-    }
-
-    li + li { margin-top: 4px; }
-
-    .meta {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--line);
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-
-    .label {
-      font-weight: bold;
-      color: var(--ink);
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 2px 7px;
-      margin-right: 6px;
-      border-radius: 999px;
-      border: 1px solid #bfd0e4;
-      background: #edf4fb;
-      font-size: 10px;
-      color: #24496a;
-      vertical-align: middle;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    @media print {
-      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .page { max-width: none; }
-      .card, .header { break-inside: avoid; }
-    }
+    :root { --ink:#1f2937; --muted:#5b6472; --line:#d7dde6; --accent:#0f4c81; --soft:#f4f7fb; }
+    @page { size: letter; margin: .45in; }
+    * { box-sizing:border-box; }
+    body { margin:0; font: 11.5px/1.35 Arial,Helvetica,sans-serif; color:var(--ink); background:#fff; }
+    .page { max-width:8.5in; margin:0 auto; }
+    .header,.card { border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .header { padding:14px 16px; margin-bottom:10px; background:linear-gradient(180deg,#fff,var(--soft)); }
+    h1 { margin:0 0 4px; color:var(--accent); font-size:22px; }
+    .subtitle { margin:0; color:var(--muted); font-size:10.5px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .card { padding:12px 14px; }
+    .full { grid-column:1/-1; }
+    h2 { margin:0 0 7px; color:var(--accent); font-size:13px; text-transform:uppercase; letter-spacing:.6px; }
+    p { margin:0; }
+    ul { margin:0; padding-left:17px; }
+    li+li { margin-top:4px; }
+    code { font-family:Consolas,"Courier New",monospace; font-size:10.5px; }
+    .meta { margin-top:8px; padding-top:7px; border-top:1px dashed var(--line); color:var(--muted); font-size:10px; }
+    .label { font-weight:bold; color:var(--ink); }
+    @media print { body { -webkit-print-color-adjust:exact; print-color-adjust:exact; } .card,.header { break-inside:avoid; } }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="header">
-      <h1>ReusableTable App Summary</h1>
-      <p class="subtitle">One-page overview based only on repository evidence</p>
-    </div>
+<div class="page">
+  <header class="header">
+    <h1>ReusableTable - Technical Summary</h1>
+    <p class="subtitle">Current repository overview · Angular 18 · Angular Material 18</p>
+  </header>
 
-    <div class="grid">
-      <section class="card">
-        <h2>What It Is</h2>
-        <p>
-          ReusableTable is an Angular 18 app plus a publishable library that demonstrates a configurable Material data table.
-          The repo also includes a sample <code>tableui</code> page that wires demo data into the reusable component.
-        </p>
-      </section>
+  <main class="grid">
+    <section class="card">
+      <h2>What It Is</h2>
+      <p>ReusableTable is a publishable Angular library wrapping Angular Material's table with a configurable column API, table settings, row actions, selection, footer calculations, and export/print support. The repository also contains a demo application with a <code>tableui</code> page.</p>
+    </section>
 
-      <section class="card">
-        <h2>Who It's For</h2>
-        <p>
-          <span class="pill">Primary</span> Angular developers or teams that need a reusable, configurable table component for internal apps or libraries.
-        </p>
-        <p class="meta">
-          <span class="label">Not found in repo:</span> a formal end-user persona or business audience.
-        </p>
-      </section>
+    <section class="card">
+      <h2>Who It's For</h2>
+      <p>Angular developers and teams that need a reusable data-table component in business applications. The consuming application supplies the data, column definitions, configuration, and event handlers.</p>
+      <p class="meta"><span class="label">Integration boundary:</span> The library renders and emits events; the host application owns business operations such as editing records, deleting records, downloading linked files, and navigation.</p>
+    </section>
 
-      <section class="card full">
-        <h2>What It Does</h2>
-        <ul>
-          <li>Displays tabular data with configurable columns, widths, alignment, and per-column types.</li>
-          <li>Supports sorting, pagination, and global search across rows.</li>
-          <li>Lets users show or hide columns from a toolbar menu.</li>
-          <li>Exports the current table view to CSV, Excel, or PDF.</li>
-          <li>Prints the table through a dedicated print flow.</li>
-          <li>Handles integer, number, currency, date, chip, multiline, link, and actions cells.</li>
-          <li>Emits row-level select, edit, and delete events for host apps.</li>
-        </ul>
-      </section>
+    <section class="card full">
+      <h2>Core Capabilities</h2>
+      <ul>
+        <li>Configurable columns, widths, alignment, typography, cell styles, and text formatting.</li>
+        <li>Column types include text (default), integer, number, currency, date, chip, multiline, link, and actions.</li>
+        <li>Global search, sorting, pagination, and show/hide column controls.</li>
+        <li>CSV, Excel, and PDF export, plus a separate print flow.</li>
+        <li>Optional footer row with sum, average, minimum, maximum, count, static text, and custom calculations.</li>
+        <li>Row actions: select, edit, delete, and settings. Each action can have its own visibility, color, tooltip, row-level hide rule, and row-level disable rule.</li>
+        <li>Single-row highlighting or multi-row selection with <code>[(selectedRows)]</code> binding.</li>
+        <li>Optional suppression of the complete actions area on the last filtered/sorted data row.</li>
+        <li>Responsive mobile presentation and configurable table height.</li>
+      </ul>
+    </section>
 
-      <section class="card full">
-        <h2>How It Works</h2>
-        <ul>
-          <li><code>src/app/tables/tableui/tableui.component.ts</code> builds sample data and column config, then passes both into <code>app-reusabletable</code>.</li>
-          <li><code>projects/reusable-table/src/lib/reusable-table.component.ts</code> renders the table with <code>MatTableDataSource</code>, <code>MatPaginator</code>, and <code>MatSort</code>.</li>
-          <li>The component merges runtime <code>tableConfig</code> values with defaults, filters rows with a custom search predicate, and keeps the visible-column list in sync with the column menu.</li>
-          <li><code>projects/reusable-table/src/lib/table-export.service.ts</code> handles CSV, Excel, PDF, and print output.</li>
-          <li>The library module imports Angular Material table, paginator, sort, form-field, input, icon, menu, checkbox, button, tooltip, and chips modules.</li>
-          <li>The root route redirects to <code>/tableui</code>.</li>
-        </ul>
-      </section>
+    <section class="card full">
+      <h2>Architecture</h2>
+      <ul>
+        <li><code>projects/reusable-table/src/lib/reusable-table.component.ts</code> defines the public column/config interfaces, input/output API, table lifecycle, filtering, selection, action rules, and footer calculations.</li>
+        <li><code>projects/reusable-table/src/lib/reusable-table.component.html</code> renders the Material table, toolbar, column menu, action buttons, cell types, footer, and paginator.</li>
+        <li><code>projects/reusable-table/src/lib/reusable-table.component.scss</code> contains the component styles, including responsive and print-related rules.</li>
+        <li><code>projects/reusable-table/src/lib/table-export.service.ts</code> implements CSV, Excel, PDF, and print output.</li>
+        <li><code>projects/reusable-table/src/lib/reusable-table.module.ts</code> declares and exports <code>ReusableTableComponent</code> and imports the required Angular Material modules.</li>
+        <li><code>projects/reusable-table/src/public-api.ts</code> exposes the module, component, service, and public exports.</li>
+      </ul>
+      <p class="meta">The component uses <code>OnPush</code> change detection and updates its existing <code>MatTableDataSource</code> when input data changes. Material paginator and sort controllers are attached to the data source when enabled.</p>
+    </section>
 
-      <section class="card full">
-        <h2>How To Run</h2>
-        <ul>
-          <li><code>npm install</code></li>
-          <li><code>npm start</code></li>
-          <li>Open <code>http://localhost:4200/</code> and use <code>/tableui</code> as the demo route.</li>
-          <li class="muted">Optional: <code>npm run build</code> and <code>npm test</code>.</li>
-        </ul>
-      </section>
-    </div>
-  </div>
+    <section class="card">
+      <h2>Key Inputs</h2>
+      <ul>
+        <li><code>data</code> - row data array.</li>
+        <li><code>columns</code> - column definitions and action settings.</li>
+        <li><code>tableConfig</code> - search, appearance, typography, pagination, sorting, toolbar, footer, and selection settings.</li>
+        <li><code>selectedRows</code> - selected-row array for multi-select.</li>
+        <li><code>tableHeight</code> - table container height.</li>
+        <li><code>hideActionOnLastRow</code> - hide the action group on the last ordered filtered row.</li>
+        <li><code>showPrintrMessage</code> - show the print orientation hint for wide tables.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Key Outputs</h2>
+      <ul>
+        <li><code>rowSelect</code>, <code>rowEdit</code>, <code>rowDelete</code>, <code>rowSettings</code>.</li>
+        <li><code>selectedRowsChange</code> - emits the updated selection array.</li>
+      </ul>
+      <p class="meta">Action outputs carry a clean row payload; the component's internal <code>__cellStyles</code> helper property is excluded.</p>
+    </section>
+
+    <section class="card full">
+      <h2>Action Visibility and Layout</h2>
+      <ul>
+        <li><code>show</code> controls whether an action is configured for display.</li>
+        <li><code>hideWhen: { key, equals }</code> makes the button invisible using CSS visibility. Its layout space remains reserved so other action buttons stay aligned.</li>
+        <li><code>disableWhen: { key, equals }</code> keeps the button visible but disables it.</li>
+        <li><code>hideActionOnLastRow</code> suppresses the entire action group for the last row after filtering and sorting.</li>
+      </ul>
+    </section>
+
+    <section class="card full">
+      <h2>Build and Package</h2>
+      <ul>
+        <li>Build the library with <code>ng build reusable-table</code>.</li>
+        <li>Pack the generated library from <code>dist/reusable-table</code> using <code>npm pack</code>.</li>
+        <li>The resulting <code>.tgz</code> can be installed by a consuming Angular application.</li>
+        <li>Angular Material and CDK are peer dependencies and should remain on compatible Angular 18 versions. The current package declares CDK and Material as <code>^18.2.14</code>.</li>
+      </ul>
+      <p class="meta">The library's export service uses browser Blob/object-URL downloads for CSV and Excel, and jsPDF plus jspdf-autotable for PDF. It does not currently import <code>file-saver</code>.</p>
+    </section>
+
+    <section class="card full">
+      <h2>Demo Application</h2>
+      <ul>
+        <li>Install workspace dependencies with <code>npm install</code>.</li>
+        <li>Start the demo with <code>npm start</code>.</li>
+        <li>Open <code>http://localhost:4200/</code>; the root route redirects to <code>/tableui</code>.</li>
+        <li>Build the library separately with <code>ng build reusable-table</code>.</li>
+      </ul>
+    </section>
+  </main>
+</div>
 </body>
 </html>
