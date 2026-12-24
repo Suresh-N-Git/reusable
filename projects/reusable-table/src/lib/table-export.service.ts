@@ -10,51 +10,6 @@ import autoTable from 'jspdf-autotable';
 })
 export class TableExportService {
 
-  // exportCsv(
-  //   columns: ReUsableTableColumn[],
-  //   rows: any[],
-  //   footerRow?: string[] | null
-  // ): void {
-  //   const header = columns.map(c => `"${c.name}"`).join(',');
-
-  //   const csvRows = rows.map(row =>
-  //     columns
-  //       .map(col => {
-  //         let value = row[col.id];
-
-  //         if (col.exportFormatter) {
-  //           value = col.exportFormatter(value);
-  //         }
-
-  //         if (value == null) return '';
-
-  //         if (col.type === 'integer' || col.type === 'number' || col.type === 'currency') {
-  //           return value;
-  //         }
-
-  //         return `"${value.toString().replace(/"/g, '""')}"`;
-  //       })
-  //       .join(',')
-  //   );
-
-  //   const allLines = [header, ...csvRows];
-
-  //   if (footerRow && footerRow.length) {
-  //     const footerCsv = footerRow
-  //       .map(value => `"${(value ?? '').toString().replace(/"/g, '""')}"`)
-  //       .join(',');
-  //     allLines.push(footerCsv);
-  //   }
-
-  //   const csvContent = allLines.join('\n');
-  //   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-
-  //   const link = document.createElement('a');
-  //   link.href = URL.createObjectURL(blob);
-  //   link.download = 'table-export.csv';
-  //   link.click();
-  // }
-
   exportCsv(
     columns: ReUsableTableColumn[],
     rows: any[],
@@ -245,74 +200,6 @@ export class TableExportService {
 
     doc.save('table-export.pdf');
   }
-
-
-  // exportPdf(
-  //   columns: ReUsableTableColumn[],
-  //   rows: any[],
-  //   headingToPrint: string,
-  //   formatter?: (value: any, col: ReUsableTableColumn) => string
-  // ): void {
-  //   const head = [columns.map(c => c.name)];
-
-  //   const body = rows.map(row =>
-  //     columns.map(col => {
-  //       const raw = row[col.id];
-
-  //       let value = raw;
-
-  //       if (col.exportFormatter) {
-  //         value = col.exportFormatter(raw);
-  //       } else if (formatter) {
-  //         value = formatter(raw, col);
-  //       } else if (Array.isArray(raw)) {
-  //         value = raw.join(', ');
-  //       } else if (raw && typeof raw === 'object') {
-  //         value = JSON.stringify(raw);
-  //       } else {
-  //         value = raw ?? '';
-  //       }
-
-  //       return value;
-  //     })
-  //   );
-
-  //   const doc = new jsPDF({
-  //     orientation: columns.length > 6 ? 'landscape' : 'portrait',
-  //   });
-
-  //   const columnStyles: any = {};
-
-  //   columns.forEach((col, index) => {
-  //     columnStyles[index] = {
-  //       halign: col.align || 'left',
-  //     };
-  //   });
-
-  //   autoTable(doc, {
-  //     head,
-  //     body,
-  //     styles: { fontSize: 9 },
-  //     columnStyles,
-  //     headStyles: {
-  //       fillColor: [41, 128, 185],
-  //     },
-  //     margin: { top: 20 },
-  //     didParseCell: (data: any) => {
-  //       if (data.section === 'head') {
-  //         const colIndex = data.column.index;
-  //         data.cell.styles.halign = columnStyles[colIndex]?.halign || 'left';
-  //       }
-  //     },
-  //     didDrawPage: () => {
-  //       doc.setFontSize(12);
-  //       doc.text(headingToPrint, 14, 15);
-  //     },
-  //   });
-
-  //   doc.save('table-export.pdf');
-  // }
-
   printTable(headingToPrint: string, html: string): void {
     const popup = window.open('', '_blank', 'width=1000,height=700');
     if (!popup) return;
