@@ -165,7 +165,7 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
   visibleColumnIds: string[] = [];
   dataSource = new MatTableDataSource<any>([]);
   selectedRow: any = null;  // For Single Row Click
-  // selectedRows: any[] = []; // For Multi Row Click
+
   currentFilter = '';
   headingForCtrlP: string = "Print Table";
 
@@ -246,24 +246,6 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
     this.computeFooterValues();
   }
 
-  // private updateColumns(): void {
-
-  //   const previousVisibleIds = [...this.visibleColumnIds];
-
-  //   this.displayedColumnsExtended = [...this.columns];
-
-  //   this.visibleColumnIds = this.columns
-  //     .filter(col =>
-  //       previousVisibleIds.includes(col.id) ||
-  //       !this.displayedColumnIds.includes(col.id)
-  //     )
-  //     .map(col => col.id);
-
-  //   this.updateVisibleColumns();
-  //   this.prepareCellStyles();
-  //   this.computeFooterValues();
-  // }
-
   private updateTableConfig(): void {
     this.dataSource.filterPredicate = (data: any, filter: string) =>
       this.buildSearchableText(data).includes(filter);
@@ -287,14 +269,6 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
     this.computeFooterValues();
   }
 
-  // ngOnChanges(changes: SimpleChanges): void {
-  //   this.resolvedConfig = this.mergeConfig(this.tableConfig);
-  //   if (changes['data']) {
-  //     this.clearSelection();
-  //   }
-  //   this.initializeTable();
-  // }
-
   private initializeTable(): void {
 
     this.displayedColumnsExtended = [...this.columns];
@@ -312,38 +286,7 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
     this.attachMaterialControllers();
     this.computeFooterValues();
   }
-
-  // private initializeTable(): void {
-
-  //   this.displayedColumnsExtended = [...this.columns];
-  //   this.displayedColumnIds = this.columns.map(column => column.id);
-  //   this.visibleColumnIds = [...this.displayedColumnIds];
-
-  //   this.prepareCellStyles();
-
-  //   this.dataSource = new MatTableDataSource(this.data ?? []);
-
-  //   this.dataSource.filterPredicate = (data: any, filter: string) =>
-  //     this.buildSearchableText(data).includes(filter);
-
-  //   this.updateVisibleColumns();
-  //   this.attachMaterialControllers();
-  //   this.computeFooterValues();
-  // }
-
-  // private initializeTable(): void {
-  //   this.displayedColumnsExtended = [...this.columns];
-  //   this.displayedColumnIds = this.columns.map(column => column.id);
-  //   this.visibleColumnIds = [...this.displayedColumnIds];
-  //   this.dataSource = new MatTableDataSource(this.data ?? []);
-  //   this.dataSource.filterPredicate = (data: any, filter: string) =>
-  //     this.buildSearchableText(data).includes(filter);
-
-  //   this.updateVisibleColumns();
-  //   this.attachMaterialControllers();
-  //   this.computeFooterValues();
-  // }
-
+  
   private prepareCellStyles(): void {
 
     for (const row of this.data ?? []) {
