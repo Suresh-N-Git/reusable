@@ -10,12 +10,79 @@ import autoTable from 'jspdf-autotable';
 })
 export class TableExportService {
 
+  // exportCsv(
+  //   columns: ReUsableTableColumn[],
+  //   rows: any[],
+  //   footerRow?: string[] | null
+  // ): void {
+  //   const header = columns.map(c => `"${c.name}"`).join(',');
+
+  //   const csvRows = rows.map(row =>
+  //     columns
+  //       .map(col => {
+  //         let value = row[col.id];
+
+  //         if (col.exportFormatter) {
+  //           value = col.exportFormatter(value);
+  //         }
+
+  //         if (value == null) return '';
+
+  //         if (col.type === 'integer' || col.type === 'number' || col.type === 'currency') {
+  //           return value;
+  //         }
+
+  //         return `"${value.toString().replace(/"/g, '""')}"`;
+  //       })
+  //       .join(',')
+  //   );
+
+  //   const allLines = [header, ...csvRows];
+
+  //   if (footerRow && footerRow.length) {
+  //     const footerCsv = footerRow
+  //       .map(value => `"${(value ?? '').toString().replace(/"/g, '""')}"`)
+  //       .join(',');
+  //     allLines.push(footerCsv);
+  //   }
+
+  //   const csvContent = allLines.join('\n');
+  //   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+
+  //   const link = document.createElement('a');
+  //   link.href = URL.createObjectURL(blob);
+  //   link.download = 'table-export.csv';
+  //   link.click();
+  // }
+
   exportCsv(
     columns: ReUsableTableColumn[],
     rows: any[],
     footerRow?: string[] | null
   ): void {
-    const header = columns.map(c => `"${c.name}"`).join(',');
+
+    const formatCsvValue = (value: any): string => {
+
+      if (value === null || value === undefined) return '';
+
+      // Preserve genuine numeric values
+      if (typeof value === 'number' && Number.isFinite(value)) {
+        return String(value);
+      }
+
+      let text = String(value);
+
+      // Prevent spreadsheet formula injection
+      if (/^[\u0000-\u0020]*[=+\-@]/.test(text)) {
+        text = `'${text}`;
+      }
+
+      return `"${text.replace(/"/g, '""')}"`;
+    };
+
+    const header = columns
+      .map(col => formatCsvValue(col.name))
+      .join(',');
 
     const csvRows = rows.map(row =>
       columns
@@ -26,33 +93,33 @@ export class TableExportService {
             value = col.exportFormatter(value);
           }
 
-          if (value == null) return '';
-
-          if (col.type === 'integer' || col.type === 'number' || col.type === 'currency') {
-            return value;
-          }
-
-          return `"${value.toString().replace(/"/g, '""')}"`;
+          return formatCsvValue(value);
         })
         .join(',')
     );
 
     const allLines = [header, ...csvRows];
 
-    if (footerRow && footerRow.length) {
-      const footerCsv = footerRow
-        .map(value => `"${(value ?? '').toString().replace(/"/g, '""')}"`)
-        .join(',');
-      allLines.push(footerCsv);
+    if (footerRow?.length) {
+      allLines.push(
+        footerRow.map(value => formatCsvValue(value)).join(',')
+      );
     }
 
     const csvContent = allLines.join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+
+    const blob = new Blob([csvContent], {
+      type: 'text/csv;charset=utf-8;'
+    });
 
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(blob);
+
+    link.href = url;
     link.download = 'table-export.csv';
     link.click();
+
+    URL.revokeObjectURL(url);
   }
 
   exportExcel(
