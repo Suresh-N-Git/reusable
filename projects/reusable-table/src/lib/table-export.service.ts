@@ -74,7 +74,7 @@ export class TableExportService {
     link.download = 'table-export.csv';
     link.click();
 
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   exportExcel(
@@ -123,9 +123,14 @@ export class TableExportService {
     });
 
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
+
+    const url = URL.createObjectURL(blob);
+
+    link.href = url;
     link.download = 'table-export.xlsx';
     link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   exportPdf(
@@ -194,7 +199,7 @@ export class TableExportService {
       },
       didDrawPage: () => {
         doc.setFontSize(12);
-        doc.text(headingToPrint, 14, 15);
+        doc.text(headingToPrint ?? '', 14, 15);
       },
     });
 
@@ -254,11 +259,14 @@ export class TableExportService {
 
     doc.replaceChild(htmlElement, doc.documentElement);
 
+    // Register print completion handler
+    popup.onafterprint = () => popup.close();
+
     // Print after the document has been constructed
     popup.focus();
     popup.print();
 
-    popup.onafterprint = () => popup.close();
+
   }
 
 }
