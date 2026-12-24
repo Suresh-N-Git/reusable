@@ -100,22 +100,26 @@
 
         @if (!(hideActionOnLastRow && isLastDataRow(row))) {
         <div class="cell-value action-buttons">
-          @if (col.actions?.select?.show && !isActionHide(row, col.actions?.select)) {
+
+          @if (col.actions?.select?.show) {
           <button mat-icon-button [color]="col.actions?.select?.color"
+            [style.visibility]="isActionHide(row, col.actions?.select) ? 'hidden' : 'visible'"
             [disabled]="isActionDisabled(row, col.actions?.select)" (click)="setSelectedRow(row); onSelect(row, i)">
             <mat-icon [title]="col.actions?.select?.tooltipText ?? 'Select'">check_circle_outline</mat-icon>
           </button>
           }
 
-          @if (col.actions?.edit?.show && !isActionHide(row, col.actions?.edit)) {
+          @if (col.actions?.edit?.show) {
           <button mat-icon-button [color]="col.actions?.edit?.color"
+            [style.visibility]="isActionHide(row, col.actions?.edit) ? 'hidden' : 'visible'"
             [disabled]="isActionDisabled(row, col.actions?.edit)" (click)="markRow(row); onEdit(row, i)">
             <mat-icon [title]="col.actions?.edit?.tooltipText ?? 'Edit'">edit</mat-icon>
           </button>
           }
 
-          @if (col.actions?.delete?.show && !isActionHide(row, col.actions?.delete)) {
+          @if (col.actions?.delete?.show) {
           <button mat-icon-button [color]="col.actions?.delete?.color"
+            [style.visibility]="isActionHide(row, col.actions?.delete) ? 'hidden' : 'visible'"
             [disabled]="isActionDisabled(row, col.actions?.delete)" (click)="markRow(row); onDelete(row, i)">
             <mat-icon [title]="col.actions?.delete?.tooltipText ?? 'Delete'">delete</mat-icon>
           </button>
