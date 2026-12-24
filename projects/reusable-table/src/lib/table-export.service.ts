@@ -203,90 +203,62 @@ export class TableExportService {
 
   printTable(headingToPrint: string, html: string): void {
 
-  const popup = window.open('', '_blank', 'width=1000,height=700');
+    const popup = window.open('', '_blank', 'width=1000,height=700');
 
-  if (!popup) return;
+    if (!popup) return;
 
-  // Escape heading before inserting it into HTML
-  const safeHeading = (headingToPrint ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+    const doc = popup.document;
 
-  popup.document.open();
+    // Create document structure
+    const htmlElement = doc.createElement('html');
+    const head = doc.createElement('head');
+    const body = doc.createElement('body');
 
-  popup.document.write(`
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <meta charset="UTF-8">
-        <title>${safeHeading}</title>
-        <style>
-          body {
-            font-family: Arial;
-            margin: 20px;
-          }
+    const meta = doc.createElement('meta');
+    meta.setAttribute('charset', 'UTF-8');
 
-          table {
-            border-collapse: collapse;
-            width: 100%;
-          }
+    // Set document title safely
+    const title = doc.createElement('title');
+    title.textContent = headingToPrint ?? '';
 
-          th, td {
-            border: 1px solid #ccc;
-            padding: 6px;
-          }
+    // Print styles
+    const style = doc.createElement('style');
+    style.textContent = `
+    body {
+      font-family: Arial;
+      margin: 20px;
+    }
 
-          .mat-column-rowOps {
-            display: none !important;
-          }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
 
-          .mat-column-actions {
-            display: none !important;
-          }
-        </style>
-      </head>
-      <body>
-        ${html}
-      </body>
-    </html>
-  `);
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px;
+    }
 
-  popup.document.close();
+    .mat-column-rowOps,
+    .mat-column-actions {
+      display: none !important;
+    }
+  `;
 
-  popup.onload = () => {
+    head.append(meta, title, style);
+
+    // Insert the already-rendered table HTML
+    body.innerHTML = html;
+
+    htmlElement.append(head, body);
+
+    doc.replaceChild(htmlElement, doc.documentElement);
+
+    // Print after the document has been constructed
     popup.focus();
     popup.print();
-  };
 
-  popup.onafterprint = () => popup.close();
-}
+    popup.onafterprint = () => popup.close();
+  }
 
-  // printTable(headingToPrint: string, html: string): void {
-  //   const popup = window.open('', '_blank', 'width=1000,height=700');
-  //   if (!popup) return;
-
-  //   popup.document.open();
-  //   popup.document.write(`
-  //   <html>
-  //     <head>
-  //       <title>${headingToPrint}</title>
-  //       <style>
-  //         body { font-family: Arial; margin:20px; }
-  //         table { border-collapse: collapse; width:100%; }
-  //         th, td { border:1px solid #ccc; padding:6px; }
-  //         .mat-column-rowOps {display: none !important;}
-  //         .mat-column-actions {display: none !important; }
-  //       </style>
-  //     </head>
-  //      <body onload="window.focus(); window.print();">${html}</body>
-  //   </html>
-  // `);
-  //   popup.document.close();
-  //   popup.onafterprint = () => popup.close();
-  //   // popup.print();
-  //   // popup.close();
-  // }
 }
