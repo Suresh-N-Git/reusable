@@ -175,6 +175,8 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
 
   linkClick?: (item: any, event: Event) => void;
 
+  private tableInitialized = false;
+
   ngOnInit(): void {
     this.updateViewMode();
   }
@@ -185,14 +187,79 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+
     this.resolvedConfig = this.mergeConfig(this.tableConfig);
-    if (changes['data']) {
-      this.clearSelection();
+
+    // First input initialisation
+    if (!this.tableInitialized) {
+      this.initializeTable();
+      this.tableInitialized = true;
+      return;
     }
 
-    // document.title = this.resolvedConfig.appearance.headingToPrint ?? this.headingForCtrlP;
-    this.initializeTable();
+    // Update columns only when columns actually change
+    if (changes['columns']) {
+      this.updateColumns();
+    }
+
+    // Update data without recreating MatTableDataSource
+    if (changes['data']) {
+      this.dataSource.data = this.data ?? [];
+      this.prepareCellStyles();
+      this.clearSelection();
+      this.computeFooterValues();
+    }
+
+    // Update configuration-dependent behaviour
+    if (changes['tableConfig']) {
+      this.updateTableConfig();
+    }
+
+    this.cdr.markForCheck();
   }
+
+  private updateColumns(): void {
+
+    const previousVisibleIds = [...this.visibleColumnIds];
+
+    this.displayedColumnsExtended = [...this.columns];
+
+    this.visibleColumnIds = this.columns
+      .filter(col =>
+        previousVisibleIds.includes(col.id) ||
+        !this.displayedColumnIds.includes(col.id)
+      )
+      .map(col => col.id);
+
+    this.updateVisibleColumns();
+    this.prepareCellStyles();
+    this.computeFooterValues();
+  }
+
+  private updateTableConfig(): void {
+
+    if (!this.resolvedConfig.pagination.enabled) {
+      this.dataSource.paginator = null;
+    } else if (this.paginator) {
+      this.dataSource.paginator = this.paginator;
+    }
+
+    if (!this.resolvedConfig.sorting.enabled) {
+      this.dataSource.sort = null;
+    } else if (this.sort) {
+      this.dataSource.sort = this.sort;
+    }
+
+    this.computeFooterValues();
+  }
+
+  // ngOnChanges(changes: SimpleChanges): void {
+  //   this.resolvedConfig = this.mergeConfig(this.tableConfig);
+  //   if (changes['data']) {
+  //     this.clearSelection();
+  //   }
+  //   this.initializeTable();
+  // }
 
   private initializeTable(): void {
 
@@ -211,6 +278,24 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
     this.attachMaterialControllers();
     this.computeFooterValues();
   }
+  
+  // private initializeTable(): void {
+
+  //   this.displayedColumnsExtended = [...this.columns];
+  //   this.displayedColumnIds = this.columns.map(column => column.id);
+  //   this.visibleColumnIds = [...this.displayedColumnIds];
+
+  //   this.prepareCellStyles();
+
+  //   this.dataSource = new MatTableDataSource(this.data ?? []);
+
+  //   this.dataSource.filterPredicate = (data: any, filter: string) =>
+  //     this.buildSearchableText(data).includes(filter);
+
+  //   this.updateVisibleColumns();
+  //   this.attachMaterialControllers();
+  //   this.computeFooterValues();
+  // }
 
   // private initializeTable(): void {
   //   this.displayedColumnsExtended = [...this.columns];
@@ -417,7 +502,7 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
 
   onSettings(row: any, index?: number): void {
     if (!row) return;
-     // remove the __cellStyles property from the row object before emitting the event
+    // remove the __cellStyles property from the row object before emitting the event
     const { __cellStyles, ...cleanRow } = row;
     // Preserves 'row' as the top-level object, adding 'rowIndex' if provided
     const payload = index !== undefined ? { ...cleanRow, rowIndex: index } : cleanRow;
