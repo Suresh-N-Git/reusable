@@ -720,11 +720,16 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
 
   isLastDataRow(row: any): boolean {
     const filteredData = this.dataSource.filteredData;
-    const sortedData = this.dataSource.sortData(filteredData, this.dataSource.sort!);
+    const sort = this.dataSource.sort;
 
-    return sortedData.length > 0 &&
-      sortedData[sortedData.length - 1] === row;
+    const orderedData = sort
+      ? this.dataSource.sortData(filteredData, sort)
+      : filteredData;
+
+    return orderedData.length > 0 &&
+      orderedData[orderedData.length - 1] === row;
   }
+
   private calcFooterValue(col: ReUsableTableColumn, rows: any[]): string {
     if (!col.footer) return '';
 

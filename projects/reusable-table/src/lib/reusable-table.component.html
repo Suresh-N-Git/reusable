@@ -98,8 +98,6 @@
         <span class="cell-label">{{ col.name }}</span>
         }
 
-        <!-- @if (!(hideActionOnLastRow && i === dataSource.data.length - 1)) { -->
-
         @if (!(hideActionOnLastRow && isLastDataRow(row))) {
         <div class="cell-value action-buttons">
           @if (col.actions?.select?.show && !isActionHide(row, col.actions?.select)) {
