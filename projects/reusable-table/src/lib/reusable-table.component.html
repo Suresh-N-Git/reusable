@@ -124,8 +124,9 @@
             <mat-icon [title]="col.actions?.delete?.tooltipText ?? 'Delete'">delete</mat-icon>
           </button>
           }
-          @if (col.actions?.settings?.show && !isActionHide(row, col.actions?.settings)) {
+          @if (col.actions?.settings?.show) {
           <button mat-icon-button [color]="col.actions?.settings?.color"
+            [style.visibility]="isActionHide(row, col.actions?.settings) ? 'hidden' : 'visible'"
             [disabled]="isActionDisabled(row, col.actions?.settings)" (click)="markRow(row); onSettings(row, i)">
             <mat-icon [title]="col.actions?.settings?.tooltipText ?? 'Settings'">settings</mat-icon>
           </button>
