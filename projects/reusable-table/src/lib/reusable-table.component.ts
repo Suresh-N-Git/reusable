@@ -286,7 +286,7 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
     this.attachMaterialControllers();
     this.computeFooterValues();
   }
-  
+
   private prepareCellStyles(): void {
 
     for (const row of this.data ?? []) {
@@ -718,7 +718,13 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
     this.footerValues = next;
   }
 
+  isLastDataRow(row: any): boolean {
+    const filteredData = this.dataSource.filteredData;
+    const sortedData = this.dataSource.sortData(filteredData, this.dataSource.sort!);
 
+    return sortedData.length > 0 &&
+      sortedData[sortedData.length - 1] === row;
+  }
   private calcFooterValue(col: ReUsableTableColumn, rows: any[]): string {
     if (!col.footer) return '';
 
