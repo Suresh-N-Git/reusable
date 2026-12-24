@@ -151,9 +151,12 @@ export declare class ReusableTableComponent implements OnInit, OnChanges, AfterV
     footerValues: Record<string, string>;
     cellStyles: Record<string, Record<string, any>>;
     linkClick?: (item: any, event: Event) => void;
+    private tableInitialized;
     ngOnInit(): void;
     updateViewMode(): void;
     ngOnChanges(changes: SimpleChanges): void;
+    private updateColumns;
+    private updateTableConfig;
     private initializeTable;
     private prepareCellStyles;
     ngAfterViewInit(): void;
@@ -197,6 +200,7 @@ export declare class ReusableTableComponent implements OnInit, OnChanges, AfterV
     clearSelection(): void;
     private getExportData;
     private computeFooterValues;
+    isLastDataRow(row: any): boolean;
     private calcFooterValue;
     private getFooterRowForExport;
     downloadCSV(): void;
