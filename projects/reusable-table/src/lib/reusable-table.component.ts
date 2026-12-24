@@ -220,23 +220,57 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
 
   private updateColumns(): void {
 
-    const previousVisibleIds = [...this.visibleColumnIds];
+    const previousColumnIds = new Set(
+      this.displayedColumnsExtended.map(col => col.id)
+    );
 
-    this.displayedColumnsExtended = [...this.columns];
+    const previousVisibleIds = new Set(this.visibleColumnIds);
 
-    this.visibleColumnIds = this.columns
+    this.displayedColumnsExtended = [...(this.columns ?? [])];
+
+    this.visibleColumnIds = this.displayedColumnsExtended
       .filter(col =>
-        previousVisibleIds.includes(col.id) ||
-        !this.displayedColumnIds.includes(col.id)
+        previousColumnIds.has(col.id)
+          ? previousVisibleIds.has(col.id)
+          : true
       )
       .map(col => col.id);
 
     this.updateVisibleColumns();
     this.prepareCellStyles();
+
+    if (this.dataSource.filter) {
+      this.dataSource.filter = this.dataSource.filter;
+    }
+
     this.computeFooterValues();
   }
 
+  // private updateColumns(): void {
+
+  //   const previousVisibleIds = [...this.visibleColumnIds];
+
+  //   this.displayedColumnsExtended = [...this.columns];
+
+  //   this.visibleColumnIds = this.columns
+  //     .filter(col =>
+  //       previousVisibleIds.includes(col.id) ||
+  //       !this.displayedColumnIds.includes(col.id)
+  //     )
+  //     .map(col => col.id);
+
+  //   this.updateVisibleColumns();
+  //   this.prepareCellStyles();
+  //   this.computeFooterValues();
+  // }
+
   private updateTableConfig(): void {
+    this.dataSource.filterPredicate = (data: any, filter: string) =>
+      this.buildSearchableText(data).includes(filter);
+
+    if (this.dataSource.filter) {
+      this.dataSource.filter = this.dataSource.filter;
+    }
 
     if (!this.resolvedConfig.pagination.enabled) {
       this.dataSource.paginator = null;
@@ -278,7 +312,7 @@ export class ReusableTableComponent implements OnInit, OnChanges, AfterViewInit 
     this.attachMaterialControllers();
     this.computeFooterValues();
   }
-  
+
   // private initializeTable(): void {
 
   //   this.displayedColumnsExtended = [...this.columns];
